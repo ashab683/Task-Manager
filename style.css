@@ -1,0 +1,230 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap");
+
+:root {
+    --desk: #24386b;
+    --paper: #fdfefe;
+    --ink: #182344;
+    --muted: #64708f;
+    --rule: #d8e2f3;
+    --margin: #ef6a7a;
+    --marker: #ffe45c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "DM Sans", "Segoe UI", sans-serif;
+    min-height: 100vh;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    color: var(--ink);
+    background-color: var(--desk);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.5px, transparent 1.5px);
+    background-size: 22px 22px;
+}
+
+/* ===== Paper sheet ===== */
+.container {
+    width: 100%;
+    max-width: 600px;
+    padding: 40px 36px 36px;
+    border-radius: 6px 18px 18px 6px;
+    background: var(--paper);
+    box-shadow: 10px 12px 0 rgba(10, 18, 45, 0.45);
+}
+
+h1 {
+    font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 8px;
+}
+
+.container > p {
+    color: var(--muted);
+    margin-bottom: 26px;
+}
+
+/* ===== Add task ===== */
+#taskForm {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+#taskInput {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 4px;
+    font: inherit;
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--ink);
+    outline: none;
+}
+
+#taskInput:focus {
+    background: #fff9d1;
+    border-bottom-width: 4px;
+}
+
+#taskForm button {
+    padding: 12px 22px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--marker);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    box-shadow: 3px 3px 0 var(--ink);
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+#taskForm button:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+}
+
+/* ===== Filters ===== */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.filterBtn {
+    padding: 7px 16px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    background: transparent;
+    border: 1.5px solid var(--rule);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.filterBtn:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+}
+
+.filterBtn.active {
+    color: var(--paper);
+    background: var(--ink);
+    border-color: var(--ink);
+}
+
+/* ===== Task list ===== */
+#taskList {
+    list-style: none;
+}
+
+#taskList:empty::after {
+    content: "Nothing here yet. Add your first task above.";
+    display: block;
+    padding: 28px 0 8px;
+    text-align: center;
+    color: var(--muted);
+}
+
+#taskList li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 4px;
+    border-bottom: 1.5px solid var(--rule);
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+#taskList li:hover {
+    background: #f2f6fd;
+}
+
+/* round checkbox */
+#taskList li::before {
+    content: "";
+    flex: 0 0 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#taskList li.completed {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--margin);
+    text-decoration-thickness: 2px;
+}
+
+#taskList li.completed::before {
+    content: "✓";
+    color: var(--ink);
+    background: var(--marker);
+}
+
+#taskList li button {
+    margin-left: auto;
+    flex-shrink: 0;
+    padding: 6px 11px;
+    font: inherit;
+    font-size: 13px;
+    color: #b4233a;
+    background: transparent;
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#taskList li button:hover {
+    background: #ffe9ec;
+    border-color: var(--margin);
+}
+
+#message {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+button:focus-visible {
+    outline: 3px solid #4c7dff;
+    outline-offset: 2px;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 500px) {
+    body {
+        padding: 24px 12px;
+    }
+
+    .container {
+        padding: 28px 16px 24px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    #taskForm {
+        flex-direction: column;
+    }
+}
